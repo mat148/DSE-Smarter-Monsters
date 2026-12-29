@@ -1,10 +1,18 @@
-# Smarter Monsters 1.2.0
+# Smarter Monsters 1.2.1
 
 Smarter Monsters is a personal gameplay mod by mat148 for Dungeons of Dredmor. It helps enemies follow you around obstacles, corrects their directional vision and gives you control over random peaceful encounters.
 
+This mod requests pursuit, vision and random peaceful encounter controls. Test alone on a disposable character. Disable other pursuit policies, including The Arcane Workshop. Back up game saves and DSE Data together.
+
+## Get the mod
+
+Use **Add ZIP** with the package built below. Review **Details**, then enable the mod. The refresh icon beside the version checks GitHub tags, including prereleases.
+
+See [DSE safety and reporting](https://github.com/mat148/DSE/blob/main/SECURITY.md).
+
 ## Getting started
 
-Use DSE 0.38 alpha with a disposable character. Select **Smarter Monsters**, enable it and press **Start DSE**. At Dredmor’s main menu, wait for **Monster rules ready** before creating a new character.
+Use DSE 0.39.1 alpha with a disposable character. Select **Smarter Monsters**, enable it and press **Start DSE**. At Dredmor’s main menu, wait for **Monster rules ready** before creating a new character.
 
 ## What changes
 
@@ -14,7 +22,7 @@ Use DSE 0.38 alpha with a disposable character. Select **Smarter Monsters**, ena
 
 An enemy still needs to spot you. Stand across water with a clear view and a dry route around it. After the monster starts its detour, walk toward the other end of the channel. A blocked route, a missed turn or a large player move can end assistance. Friendly summons and shopkeepers get no pursuit changes.
 
-Activity reports the first confirmed detour. **Stop DSE** shows totals and clears remembered routes. Sight corrections count direction changes. Only some of them change whether the monster gets a bonus. Peaceful starts prevented counts successful random rolls skipped during generation. These totals exclude monsters that already existed when you started DSE.
+Stopping DSE clears remembered routes.
 
 ## For mod authors
 
@@ -34,7 +42,7 @@ Use the same disposable save with a visible hostile monster and an obstacle with
 
 1. With DSE stopped, record the monster’s position after each of five waits. Leave the original save unchanged.
 2. Reload the original slot with Smarter Monsters active. Repeat the waits, then change direction while the monster is pursuing you.
-3. Look for the first confirmed detour in Activity and the final totals on disconnect. A stop count of zero means the run did not demonstrate an adjustment. Try a different encounter before drawing a conclusion.
+3. Compare the route through the same encounter with the mod disabled.
 
 Vision changes affect detection chances. An unaware creature behind a solid wall is a poor test. For the peaceful-start preference, compare newly generated encounters. Reusing an already spawned monster cannot test that setting.
 
@@ -44,21 +52,21 @@ Stop DSE and move the old copy outside Mods. Refresh before installing another c
 
 ## Package from source
 
-Use [DSE 0.38 alpha](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. Use a fresh output file to avoid retaining old entries.
+Use [DSE 0.39.1 alpha](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. Use a fresh output file to avoid retaining old entries.
 
 **Windows PowerShell**
 
 ```powershell
-Compress-Archive -Path dse.json, main.lua, README.md, LICENSE -DestinationPath Smarter-Monsters-1.2.0.zip
+Compress-Archive -Path dse.json, main.lua, README.md, LICENSE -DestinationPath Smarter-Monsters-1.2.1.zip
 ```
 
 **macOS or Linux**
 
 ```sh
-zip -X Smarter-Monsters-1.2.0.zip dse.json main.lua README.md LICENSE
+zip -X Smarter-Monsters-1.2.1.zip dse.json main.lua README.md LICENSE
 ```
 
-In DSE select **Add ZIP**, choose `Smarter-Monsters-1.2.0.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/smarter-monsters` and refresh. Keep just one installation per ID.
+In DSE select **Add ZIP**, choose `Smarter-Monsters-1.2.1.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/smarter-monsters` and refresh. Keep just one installation per ID.
 
 ## Contributing
 
