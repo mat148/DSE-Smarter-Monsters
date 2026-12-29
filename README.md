@@ -49,13 +49,13 @@ Use [DSE 0.38 alpha](https://github.com/mat148/DSE) with an independent backup a
 **Windows PowerShell**
 
 ```powershell
-Compress-Archive -Path dse.json, main.lua, README.md -DestinationPath Smarter-Monsters-1.2.0.zip
+Compress-Archive -Path dse.json, main.lua, README.md, LICENSE -DestinationPath Smarter-Monsters-1.2.0.zip
 ```
 
 **macOS or Linux**
 
 ```sh
-zip -X Smarter-Monsters-1.2.0.zip dse.json main.lua README.md
+zip -X Smarter-Monsters-1.2.0.zip dse.json main.lua README.md LICENSE
 ```
 
 In DSE select **Add ZIP**, choose `Smarter-Monsters-1.2.0.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/smarter-monsters` and refresh. Keep just one installation per ID.
@@ -63,3 +63,7 @@ In DSE select **Add ZIP**, choose `Smarter-Monsters-1.2.0.zip`, inspect **Detail
 ## Contributing
 
 Keep changes scoped to this mod. Explain any new permission in your pull request. Test a fresh installation and a save/reload cycle. Report the DSE and game versions, DLC, platform and observed behavior. Keep personal data and game files out of the repository. For problems shared by multiple mods, see the [DSE contribution guide](https://github.com/mat148/DSE/blob/main/CONTRIBUTING.md).
+
+## License
+
+Original code and documentation are available under the [MIT License](LICENSE). Keep the copyright and license notice with copies or substantial portions of the software. Dungeons of Dredmor and third-party materials remain subject to their own terms.
