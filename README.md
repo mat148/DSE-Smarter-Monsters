@@ -1,6 +1,6 @@
-# Smarter Monsters 1.2
+# Smarter Monsters 1.2.0
 
-Use DSE 0.26.0 or later with a disposable character. Select **Smarter Monsters**, enable it and press **Start DSE**. At Dredmor’s main menu, wait for **Monster rules ready** before creating a new character.
+Use DSE 0.38 alpha with a disposable character. Select **Smarter Monsters**, enable it and press **Start DSE**. At Dredmor’s main menu, wait for **Monster rules ready** before creating a new character.
 
 ## What changes
 
@@ -23,3 +23,39 @@ Each rule requires its own permission and a top-level call in main.lua. The play
 | monster.pursuit | dse.pursuit("intercept") |
 
 Choose "adaptive" for shortest routes without prediction or "fixed" to forget routes when the player moves. These policies add no in-game UI or key bindings.
+
+## Compare two runs
+
+Use the same disposable save with a visible hostile monster and an obstacle with an open route around it. Keep the Workshop disabled to isolate the pursuit policy.
+
+1. With DSE stopped, record the monster’s position after each of five waits. Leave the original save unchanged.
+2. Reload the original slot with Smarter Monsters active. Repeat the waits, then change direction while the monster is pursuing you.
+3. Look for the first confirmed detour in Activity and the final totals on disconnect. A stop count of zero means the run did not demonstrate an adjustment. Try a different encounter before drawing a conclusion.
+
+Vision changes affect detection chances. An unaware creature behind a solid wall is a poor test. For the peaceful-start preference, compare newly generated encounters. Reusing an already spawned monster cannot test that setting.
+
+## Updating and removing
+
+Stop DSE and move the old copy outside Mods. Refresh before installing another copy. To return to the game’s normal rules, stop monitoring and disable the mod. Existing monster positions and dispositions can persist in saves. Use a pre-test save for a clean comparison.
+
+## Package from source
+
+Use [DSE 0.38 alpha](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. Use a fresh output file to avoid retaining old entries.
+
+**Windows PowerShell**
+
+```powershell
+Compress-Archive -Path dse.json, main.lua, README.md -DestinationPath Smarter-Monsters-1.2.0.zip
+```
+
+**macOS or Linux**
+
+```sh
+zip -X Smarter-Monsters-1.2.0.zip dse.json main.lua README.md
+```
+
+In DSE select **Add ZIP**, choose `Smarter-Monsters-1.2.0.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/smarter-monsters` and refresh. Keep just one installation per ID.
+
+## Contributing
+
+Keep changes scoped to this mod. Explain any new permission in your pull request. Test a fresh installation and a save/reload cycle. Report the DSE and game versions, DLC, platform and observed behavior. Keep personal data and game files out of the repository. For problems shared by multiple mods, see the [DSE contribution guide](https://github.com/mat148/DSE/blob/main/CONTRIBUTING.md).
