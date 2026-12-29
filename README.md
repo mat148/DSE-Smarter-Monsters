@@ -1,5 +1,9 @@
 # Smarter Monsters 1.2.0
 
+Smarter Monsters is a personal gameplay mod by mat148 for Dungeons of Dredmor. It helps enemies follow you around obstacles, corrects their directional vision and gives you control over random peaceful encounters.
+
+## Getting started
+
 Use DSE 0.38 alpha with a disposable character. Select **Smarter Monsters**, enable it and press **Start DSE**. At Dredmor’s main menu, wait for **Monster rules ready** before creating a new character.
 
 ## What changes
