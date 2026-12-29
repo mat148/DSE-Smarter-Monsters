@@ -1,0 +1,9 @@
+{
+  "api": 1,
+  "id": "smarter-monsters",
+  "name": "Smarter Monsters",
+  "version": "1.2.0",
+  "author": "DSE",
+  "description": "Monsters replan detours and get their sight bonus on the side they face.",
+  "permissions": ["monster.pursuit", "monster.vision", "monster.random_peace"]
+}
