@@ -2,9 +2,9 @@
   "api": 1,
   "id": "smarter-monsters",
   "name": "Smarter Monsters",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "author": "mat148",
-  "description": "Monsters replan detours and get their sight bonus on the side they face.",
+  "description": "Improves routes for monsters, followers and hostile shopkeepers. Corrects monster vision.",
   "permissions": [
     "monster.pursuit",
     "monster.vision",

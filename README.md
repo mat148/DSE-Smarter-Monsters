@@ -1,4 +1,4 @@
-# Smarter Monsters 1.2.1
+# Smarter Monsters 1.3.0
 
 Smarter Monsters is a personal gameplay mod by mat148 for Dungeons of Dredmor. It helps enemies follow you around obstacles, corrects their directional vision and gives you control over random peaceful encounters.
 
@@ -12,7 +12,7 @@ See [DSE safety and reporting](https://github.com/mat148/DSE/blob/main/SECURITY.
 
 ## Getting started
 
-Use DSE 0.39.1 alpha with a disposable character. Select **Smarter Monsters**, enable it and press **Start DSE**. At Dredmor’s main menu, wait for **Monster rules ready** before creating a new character.
+Enable **Smarter Monsters** and choose **Launch game**. Test with a disposable character. Follower and shopkeeper routing requires [DSE 0.40.0-alpha.8](https://github.com/mat148/DSE/releases/tag/v0.40.0-alpha.8) or later. DSE 0.40.0-alpha.7 and earlier run the original enemy rules only.
 
 ## What changes
 
@@ -20,7 +20,10 @@ Use DSE 0.39.1 alpha with a disposable character. Select **Smarter Monsters**, e
 - **Disposition.** Leave **Allow random peaceful monsters** unchecked to skip the random peaceful result when Dredmor creates a monster. Check it to restore the original odds. Stop DSE to change it. The launcher remembers the choice. Existing monsters, intentionally peaceful creatures, sleep, summons and effects such as Killer Vegan are left alone.
 - **Pursuit.** Once Dredmor finds a route and takes its first step, a monster can finish a detour, reconsider the route after a one-tile player move or double back to intercept a repeated loop. Stop or change course and it checks the new route.
 
-An enemy still needs to spot you. Stand across water with a clear view and a dry route around it. After the monster starts its detour, walk toward the other end of the channel. A blocked route, a missed turn or a large player move can end assistance. Friendly summons and shopkeepers get no pursuit changes.
+An enemy still needs to spot you. Stand across water with a clear view and a dry route around it. After the monster starts its detour, walk toward the other end of the channel. A blocked route, a missed turn or a large player move can end assistance.
+
+- **Followers.** When a summon is trying to return to you, it looks for a short route around walls, water and occupied tiles each turn. It stops receiving directions when it reaches your side or picks a combat target. A very long or completely blocked route can still leave it stuck.
+- **Shopkeepers.** Once a hostile shopkeeper starts a detour to chase you, the mod can help them finish it. Ordinary shop behavior stays unchanged.
 
 Stopping DSE clears remembered routes.
 
@@ -33,6 +36,8 @@ Each rule requires its own permission and a top-level call in main.lua. The play
 | monster.vision | dse.correct_facing() |
 | monster.random_peace | dse.prevent_random_peace() |
 | monster.pursuit | dse.pursuit("intercept") |
+| monster.pursuit | dse.extend_pursuit("followers") |
+| monster.pursuit | dse.extend_pursuit("shopkeepers") |
 
 Choose "adaptive" for shortest routes without prediction or "fixed" to forget routes when the player moves. These policies add no in-game UI or key bindings.
 
@@ -52,21 +57,21 @@ Stop DSE and move the old copy outside Mods. Refresh before installing another c
 
 ## Package from source
 
-Use [DSE 0.39.1 alpha](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. Use a fresh output file to avoid retaining old entries.
+Use [DSE](https://github.com/mat148/DSE) with an independent backup and a disposable character. From this repository's root, create a ZIP with the following files at its top level. Use a fresh output file to avoid retaining old entries.
 
 **Windows PowerShell**
 
 ```powershell
-Compress-Archive -Path dse.json, main.lua, README.md, LICENSE -DestinationPath Smarter-Monsters-1.2.1.zip
+Compress-Archive -Path dse.json, main.lua, README.md, LICENSE -DestinationPath Smarter-Monsters-1.3.0.zip
 ```
 
 **macOS or Linux**
 
 ```sh
-zip -X Smarter-Monsters-1.2.1.zip dse.json main.lua README.md LICENSE
+zip -X Smarter-Monsters-1.3.0.zip dse.json main.lua README.md LICENSE
 ```
 
-In DSE select **Add ZIP**, choose `Smarter-Monsters-1.2.1.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/smarter-monsters` and refresh. Keep just one installation per ID.
+In DSE select **Add ZIP**, choose `Smarter-Monsters-1.3.0.zip`, inspect **Details** and enable the package. Start monitoring at the main menu. To work from source instead, copy those same files into `Mods/smarter-monsters` and refresh. Keep just one installation per ID.
 
 ## Contributing
 
